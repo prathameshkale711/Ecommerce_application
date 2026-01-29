@@ -1,0 +1,59 @@
+
+.cp-wrapper {
+  max-width: 600px;
+  margin: 40px 60px;
+}
+
+.cp-wrapper h2 {
+  font-size: 22px;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+
+.cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cp-row label {
+  width: 140px;
+  font-size: 14px;
+  color: #111827;
+}
+
+
+.cp-row input,
+.cp-row textarea {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #111;
+  font-size: 14px;
+}
+
+.cp-row textarea {
+  height: 70px;
+  resize: vertical;
+}
+
+
+.cp-btn {
+  margin-top: 15px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  background: white;
+  border: 1px solid #111;
+  cursor: pointer;
+}
+
+.cp-btn:hover {
+  background: #f3f4f6;
+}
