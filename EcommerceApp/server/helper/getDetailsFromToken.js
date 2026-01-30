@@ -1,14 +1,27 @@
-import jwt from 'jsonwebtoken';
+// import jwt from 'jsonwebtoken';
+// const getDetailsFromToken = (token) => {
+//     try{
+//         console.log("Token in getDetailsFromToken:", token);
+//         const decoded = jwt.verify(token, process.env.JWT_SECRET);
+//         console.log("Decoded Token in getDetailsFromToken:", decoded);
+//         return decoded;
+//     }
+//     catch(err){
+//         return null;
+//     }
+// }
+
+// export default getDetailsFromToken;
+
+import jwt from "jsonwebtoken";
+
 const getDetailsFromToken = (token) => {
-    try{
-        console.log("Token in getDetailsFromToken:", token);
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        console.log("Decoded Token in getDetailsFromToken:", decoded);
-        return decoded;
-    }
-    catch(err){
-        return null;
-    }
-}
+  try {
+    return jwt.verify(token, process.env.JWT_SECRET);
+  } catch (err) {
+    console.log("TOKEN ERROR 👉", err.message);
+    return null;
+  }
+};
 
 export default getDetailsFromToken;

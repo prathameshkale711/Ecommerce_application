@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { getAllProducts } from "../api/apis.js";
+import { getAllProducts } from "../api/apis";
 import "../styles/product.css";
-
 
 const ProductPage = () => {
   const [products, setProducts] = useState([]);
@@ -9,22 +8,38 @@ const ProductPage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       const data = await getAllProducts(localStorage.getItem("token"));
-      setProducts(data);
+      setProducts(data || []);
     };
-
     fetchProducts();
   }, []);
 
   return (
-    <div className="product-page">
-      <h1 className="product-title">Products</h1>
+    <div className="shop-container">
+      <header className="shop-header">
+        <h1>Explore Products</h1>
+        <p>Best quality products just for you</p>
+      </header>
 
       <div className="product-grid">
-        {products.map((product) => (
-          <div key={product._id} className="product-card">
-            <h3>{product.name}</h3>
-            <p>{product.description || "No description available"}</p>
-            <p className="price">₹ {product.price}</p>
+        {products.map((p) => (
+          <div className="product-card" key={p._id}>
+            <div className="img-box">
+              <img
+                src={p.image || "https://via.placeholder.com/400"}
+                alt={p.name}
+              />
+              <span className="price-tag">₹ {p.price}</span>
+            </div>
+
+            <div className="card-body">
+              <h3>{p.name}</h3>
+              <p>{p.description}</p>
+
+              <div className="card-actions">
+                <button className="outline-btn">Details</button>
+                <button className="solid-btn">Add to Cart</button>
+              </div>
+            </div>
           </div>
         ))}
       </div>

@@ -17,4 +17,4 @@ productRouter.post('/create', createProduct);
 
 // productRouter.delete('/product/:id');
 
-export default productRouter;
+export default productRouter ;

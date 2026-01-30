@@ -24,23 +24,37 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="admin-layout">
-      
-      <aside className="admin-sidebar">
-        <h2 className="admin-logo">Admin Panel</h2>
+    <div className="admin-wrapper">
+    
+      <aside className="sidebar">
+        <h2 className="sidebar-logo">Admin Panel</h2>
 
-        <nav>
-          <Link to="/admin/user-listing">Users</Link>
+        <nav className="sidebar-nav">
+          <Link to="/admin/user-listing"> Users</Link>
           <Link to="/admin/order-tracking"> Orders</Link>
           <Link to="/admin/create-product"> Products</Link>
         </nav>
       </aside>
 
-      
-      <main className="admin-content">
-        <h1>Dashboard</h1>
-        <Outlet />
-      </main>
+     
+      <div className="main-section">
+        <header className="admin-header">
+          <h1>Dashboard</h1>
+          <button
+            className="logout-btn"
+            onClick={() => {
+              localStorage.removeItem("token");
+              navigate("/login");
+            }}
+          >
+            Logout
+          </button>
+        </header>
+
+        <section className="admin-content">
+          <Outlet />
+        </section>
+      </div>
     </div>
   );
 };

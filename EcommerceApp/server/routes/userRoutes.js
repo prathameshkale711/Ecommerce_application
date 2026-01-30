@@ -11,6 +11,8 @@ userRouter.get('/' , (req,res)=>{
     res.send("User route is working");
 })
 
+// router.get("/user", authMiddleware, getUserDetails);
+
 userRouter.get('/user', getUserDetails);
 
 userRouter.get('/users', getAllUsers);

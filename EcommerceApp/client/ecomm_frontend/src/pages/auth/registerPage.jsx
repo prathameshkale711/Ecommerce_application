@@ -15,39 +15,46 @@ const RegisterPage = () => {
   const [success, setSuccess] = useState('')
 
   const handleRegister = async (e) => {
-    e.preventDefault()
-    setError('')
-    setSuccess('')
+  e.preventDefault();
+  setError('');
+  setSuccess('');
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.')
-      return
-    }
-
-    setIsLoading(true)
-
-    const registerData = {
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      password: password,
-      confirmPassword: confirmPassword,
-    }
-
-    try {
-      const response = await Register(registerData)
-      if (response?.success || response?.token) {
-        setSuccess('Account created successfully. Redirecting to login…')
-        setTimeout(() => navigate('/login'), 800)
-      } else {
-        setError(response?.message || 'Unable to register. Please try again.')
-      }
-    } catch (err) {
-      setError('Something went wrong. Please retry.')
-    } finally {
-      setIsLoading(false)
-    }
+  // frontend validation
+  if (
+    !firstName.trim() ||
+    !lastName.trim() ||
+    !email.trim() ||
+    !password.trim() ||
+    !confirmPassword.trim()
+  ) {
+    setError("All fields are required");
+    return;
   }
+
+  if (password !== confirmPassword) {
+    setError("Passwords do not match");
+    return;
+  }
+
+  const registerData = {
+    firstName: firstName.trim(),
+    lastName: lastName.trim(),
+    email: email.trim(),
+    password: password,
+    confirmPassword: confirmPassword,
+    role: "admin" 
+  };
+
+  console.log("FINAL REGISTER DATA 👉", registerData);
+
+  const res = await Register(registerData);
+
+  if (res) {
+    setSuccess("Registration successful. Please login.");
+  } else {
+    setError("Registration failed.");
+  }
+};
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">

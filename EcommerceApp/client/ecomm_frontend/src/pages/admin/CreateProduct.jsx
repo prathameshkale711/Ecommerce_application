@@ -12,6 +12,7 @@ const CreateProduct = () => {
 
   const handleCreateProduct = async (e) => {
     e.preventDefault();
+    console.log("Create button clicked");
 
     const productData = {
       name,

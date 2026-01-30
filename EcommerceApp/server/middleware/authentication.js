@@ -42,7 +42,7 @@ const authorization = async (req, res ) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         console.log("Decoded Token:", decoded);
 
-        if(decoded.role !== 'admin'){
+        if(decoded.role == 'admin'){
             return false;
         }
 

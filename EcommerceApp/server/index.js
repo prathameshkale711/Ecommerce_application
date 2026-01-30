@@ -8,20 +8,20 @@ import cors from 'cors';
 
 
 const app = express();
-const PORT = 3000;
+const PORT = 5000;
 
 dotenv.config();
 
 //Middleware for parsing JSON
-app.use(express.json());
-app.use(cors());
-
-const corsOptions = {
-    origin: 'http://localhost:5173', // Replace with your frontend URL
-    optionsSuccessStatus: 200 
+app.use(express.json());const corsOptions = {
+  origin: "http://localhost:5173",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
 };
 
 app.use(cors(corsOptions));
+
 
 
 //Connect to Database

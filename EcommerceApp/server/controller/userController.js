@@ -2,30 +2,34 @@
 import User from '../model/userModel.js';
 import {authentication, authorization} from '../middleware/authentication.js';
 import getDetailsFromToken from '../helper/getDetailsFromToken.js';
-
 const getUserDetails = async (req, res) => {
-    try{
-      
-      const token = req.headers['authorization'].split(' ')[1];
-
-      const userIdFromToken = getDetailsFromToken(token);
-      const userId = userIdFromToken.userId;
-      console.log("User ID from Token in getUserDetails:", userId);
-      
-
-    const user = await User.findOne({email: userIdFromToken.email}).select('-password');
-
-     console.log("Fetched User Details:", user);
-        if(!user){
-            return res.status(404).send("User not found");
-        }
-        res.status(200).json(user);
-
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader) {
+      return res.status(401).send("No token provided");
     }
-    catch(err){
-        res.status(500).send("Server error");
+
+    const token = authHeader.split(" ")[1];
+    const userIdFromToken = getDetailsFromToken(token);
+
+    if (!userIdFromToken?.email) {
+      return res.status(401).send("Invalid token");
     }
-}
+
+    const user = await User.findOne({ email: userIdFromToken.email })
+      .select("-password");
+
+    if (!user) {
+      return res.status(404).send("User not found");
+    }
+
+    res.status(200).json(user);
+  } catch (err) {
+    console.log("getUserDetails error:", err);
+    res.status(500).send("Server error");
+  }
+};
+
 
 const getAllUsers = async (req, res) =>{
     try{
