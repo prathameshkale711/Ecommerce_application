@@ -1,0 +1,28 @@
+import { Router } from 'express';
+import { getUserDetails , getAllUsers, updateUser, deleteUser } from '../controller/userController.js'
+
+
+const userRouter = Router();
+
+
+
+
+userRouter.get('/' , (req,res)=>{
+    res.send("User route is working");
+})
+
+// router.get("/user", authMiddleware, getUserDetails);
+
+userRouter.get('/user', getUserDetails);
+
+userRouter.get('/users', getAllUsers);
+
+userRouter.put('/user/:id', updateUser);
+
+userRouter.delete('/user/:id', deleteUser );
+
+export default userRouter;
+
+
+
+
